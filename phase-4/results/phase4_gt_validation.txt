@@ -1,0 +1,21 @@
+=== Phase 4 Ground-Truth Precomputation & Live MuJoCo Spot-Check Validation ===
+Memory bank: 200 healthy episodes (120 grasp, 80 push)
+Spot-check: 12 stratified grasp memories x 20 live noisy MuJoCo trials (kappa=0.50, XY std=3mm, force std=10%)
+
+Episode ID           m    mu     F   GT p  MJ rate  |Err|  Valid Agree
+------------------------------------------------------------------------
+grasp_022         0.43  0.65   4.3  0.013     0.00  0.013          YES
+pair_12_slip      0.37  0.48   5.5  0.023     0.00  0.023          YES
+grasp_077         0.90  0.71   9.7  0.042     0.00  0.042          YES
+pair_09_grip      0.57  0.87   6.8  0.443     0.55  0.107          YES
+pair_00_grip      0.41  0.85   5.6  0.703     0.90  0.197           NO
+grasp_026         0.86  0.74  16.3  0.971     1.00  0.029          YES
+grasp_046         0.61  0.84  11.9  0.997     1.00  0.003          YES
+grasp_029         0.35  0.43  16.5  1.000     1.00  0.000          YES
+grasp_041         0.26  0.72   8.7  1.000     1.00  0.000          YES
+grasp_017         0.31  0.79  12.1  1.000     1.00  0.000          YES
+grasp_004         0.58  0.73  28.4  1.000     1.00  0.000          YES
+grasp_069         0.29  0.94  26.4  1.000     1.00  0.000          YES
+------------------------------------------------------------------------
+Spot-check MAE = 0.035 | Validity threshold (0.80) agreement = 91.7% (11/12)
+Elapsed: 314.2s

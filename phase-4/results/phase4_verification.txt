@@ -1,0 +1,41 @@
+=== Phase 4: Multi-Seed Benchmark (25 held-out seeds, 200 memories, B=10 probes) ===
+Frozen thresholds (from 5 val seeds 4000-4004): {'delta': 0.1, 'p_min': 0.8, 'n_max': 50.0, 'tau_d': 0.1, 'epsilon': 0.1, 'tau_c': 0.95}
+
+--- Scenario: sudden_wear (kappa = 0.50) ---
+Method                  Succ%  Unsafe%  FInval%  Reused Probes  Viol   ECE%
+----------------------------------------------------------------------------
+Semantic-Only            80.2    23.50     0.00   200.0    0.0   0.0  18.50
+Success-Counts           90.1     2.53    10.20   141.0    0.0   0.0  15.97
+Metadata-Filter          80.2    23.50     0.00   200.0    0.0   0.0  21.14
+Adaptive-Grip            90.7    23.50     0.00   200.0    0.0   5.8  12.84
+MemoGuard-Style*         90.1     2.53    10.20   141.0    0.0   0.0   6.53
+PhysMem-Style*           90.4     7.12     0.76   164.2   10.0   0.0   7.43
+Global-Reset             73.6     0.00   100.00     0.0    0.0   0.0  76.50
+Dependency-Reset         82.2     0.00    47.71    80.0    0.0   0.0  38.50
+CAMEO-R (No Probes)      91.5     0.03     3.48   147.7    0.0   0.0   6.80
+CAMEO-R (No Records)     91.3     0.27     4.18   147.0   10.0   0.0   6.91
+CAMEO-R (Random)         91.2     0.31     4.42   146.7   10.0   0.0   7.76
+Full CAMEO-R (EIG)       91.3     0.33     3.95   147.5   10.0   0.0   6.91
+Oracle (True κ)          91.6     0.00     1.31   151.0    0.0   0.0   8.04
+
+--- Scenario: model_mismatch (kappa = 0.50, unmodeled d_eta ~ U[0, 0.35]) ---
+Method                  Succ%  Unsafe%  FInval%  Reused  DecAcc%  Viol
+----------------------------------------------------------------------
+Semantic-Only            74.4    27.00     0.00   200.0    73.00   0.0
+MemoGuard-Style*         89.5     0.66     9.97   132.3    92.28   0.0
+PhysMem-Style*           86.6    10.83     0.22   164.2    90.60   0.0
+CAMEO-R (No Records)     90.6     1.44     0.79   147.0    98.32   0.0
+CAMEO-R (Random)         90.9     0.36     1.78   143.9    98.44   0.0
+Full CAMEO-R (EIG)       90.8     0.78     0.99   145.7    98.70   0.0
+Oracle (True κ)          90.0     3.31     0.00   151.0    97.50   0.0
+
+--- Hypothesis Verdicts (Paired 95% Student-t CI across 25 held-out seeds) ---
+  H1: SUPPORTED     | Δ=-23.17%  95% CI [-23.63, -22.72]  | unsafe_reuse_pct (Full - Semantic-Only, sudden_wear)
+  H2: SUPPORTED     | Δ=-43.76%  95% CI [-44.47, -43.06]  | false_inval_pct (Full - Dependency-Reset, sudden_wear)
+  H3: UNCLEAR       | Δ=+0.01%  95% CI [-0.56, +0.59]  | unsafe_reuse_pct (Full EIG - Random, sudden_wear, B=10)
+  H4: SUPPORTED     | Δ=-0.66%  95% CI [-1.08, -0.25]  | unsafe_reuse_pct (Full - No Records, model_mismatch)
+
+Elapsed: 71.6s
+Saved CSV  : D:\CAMEO-R_code\results\phase4_benchmark_summary.csv
+Saved JSON : D:\CAMEO-R_code\results\phase4_benchmark_results.json
+Saved plots: D:\CAMEO-R_code\results\phase4_benchmark_main.png, D:\CAMEO-R_code\results\phase4_scenario_breakdown.png
