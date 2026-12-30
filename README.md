@@ -19,7 +19,7 @@ Each completed phase is stored in its own folder with its code, configs, verific
 | `phase-4/` | `phase-4` | Pending | Fair multi-seed benchmark (≥20 held-out seeds, paired 95% CIs) |
 | `phase-5/` | `phase-5` | Pending | Stage 2 joint $(\kappa, m)$ belief and diagnostic probes |
 
-*(Large binaries and generated artifacts such as `venv/`, `data/`, and `results/videos/*.mp4` are git-ignored.)*
+*(Large local-only directories such as `venv/` and `data/` remain git-ignored; rendered simulation videos are committed phase-wise under `phase-*/videos/*.mp4`.)*
 
 ## Stage 1 Calibration Summary
 

@@ -4,7 +4,8 @@ Bootstraps the native Windows Python 3.11 environment (`mujoco==3.9.0`, `robosui
 
 ## Contents
 
-- `scripts/test_grasp.py` — Runs healthy ($\kappa = 1.0$) vs. worn ($\kappa = 0.4$) fixed-yaw lift checks (`0.5 kg`, $\mu = 0.50$, $F = 10.0\text{ N}$, `geom_priority = 1`) and renders `results/videos/01_healthy_vs_worn_lift.mp4` (git-ignored).
+- `scripts/test_grasp.py` — Runs healthy ($\kappa = 1.0$) vs. worn ($\kappa = 0.4$) fixed-yaw lift checks (`0.5 kg`, $\mu = 0.50$, $F = 10.0\text{ N}$, `geom_priority = 1`) and renders `videos/01_healthy_vs_worn_lift.mp4`.
+- `videos/01_healthy_vs_worn_lift.mp4` — Side-by-side simulation demo (`kappa=1.0` lifts vs. `kappa=0.4` slips).
 - `results/phase0_verification.txt` — Recorded terminal verification output.
 
 ## Verification Result

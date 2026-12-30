@@ -1,6 +1,5 @@
 venv/
 data/
-results/videos/*.mp4
 __pycache__/
 *.pyc
 
@@ -12,3 +11,6 @@ __pycache__/
 /scripts/
 /results/
 /docs/
+
+# Phase-wise videos under phase-*/videos/*.mp4 ARE intentionally tracked!
+!phase-*/videos/*.mp4

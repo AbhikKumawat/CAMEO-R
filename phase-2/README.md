@@ -4,7 +4,8 @@ Evaluates a fair, multi-attempt slip-detecting adaptive grip controller (no epis
 
 ## Contents
 
-- `scripts/adaptive_baseline.py` — Fair re-attempt adaptive controller, crush termination logic, 8-condition noisy benchmark, CSV/JSON/log export, publication plot, and 5-clip video recorder (`results/videos/02_adaptive_controller_fragile_failure.mp4`, `1222` frames, git-ignored).
+- `scripts/adaptive_baseline.py` — Fair re-attempt adaptive controller, crush termination logic, 8-condition noisy benchmark, CSV/JSON/log export, publication plot, and 5-clip video recorder.
+- `videos/02_adaptive_controller_fragile_failure.mp4` — 5-clip simulation demo (`1222` frames: healthy adaptive lift, rigid worn adaptive win, 18 N force-limit slip, 10 N fragile crush termination, and `μ=0.85` high-friction alt. grasp safe lift).
 - `results/phase2_adaptive_results.csv` — Raw summary table (`n_seeds`, `eff_mu`, rates, 95% Wilson CIs, `mean ± std` peak forces).
 - `results/phase2_adaptive_baseline.json` — Complete per-trial telemetry and summaries.
 - `results/phase2_adaptive_baseline.png` — Neutral academic figure with 95% Wilson CIs and `mean ± std` peak forces.
