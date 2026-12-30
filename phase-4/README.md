@@ -6,6 +6,8 @@ Evaluates 13 methods (including simplified MemoGuard-style\* and PhysMem-style\*
 
 - `scripts/precompute_gt.py` — Builds the 200-memory bank, precomputes 50-repeat GT validity per scenario via `multiprocessing` (`data/` git-ignored), and runs a **240-trial live MuJoCo spot-check validation**.
 - `scripts/run_eval.py` — Single-command reproducible benchmark across all 13 methods × 4 scenarios × 25 held-out seeds + H3 probe-efficiency curve (`B = 0..10`) + paired 95% Student-$t$ CIs + H1–H4 verdicts.
+- `scripts/record_phase4_video.py` — Renders the 4-clip Phase 4 showcase video comparing `Semantic-Only`, `Adaptive-Grip`, `Dependency-Reset`, and `Full CAMEO-R (EIG)` in live MuJoCo with 25-seed metrics overlaid.
+- `videos/04_phase4_benchmark_showcase.mp4` — 4-clip benchmark showcase demo (`594` frames, `2.89 MB`).
 - `results/phase4_gt_validation.txt` — Live MuJoCo validation table (`MAE = 0.035`, **`91.7% [11/12]`** agreement at `p ≥ 0.80`).
 - `results/phase4_frozen_config.json` — Frozen validation hyperparameters.
 - `results/phase4_benchmark_summary.csv` — Raw summary metrics across all 52 `(scenario, method)` pairs.
