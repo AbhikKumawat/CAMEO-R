@@ -1,0 +1,14 @@
+venv/
+data/
+results/videos/*.mp4
+__pycache__/
+*.pyc
+
+# Local live runtime working directories (published cleanly inside phase-N/ folders)
+/configs/
+/envs/
+/memory/
+/diagnosis/
+/scripts/
+/results/
+/docs/

@@ -1,0 +1,40 @@
+# CAMEO-R: Causal-Aware Memory Evolution for Robotic Manipulation
+
+Mechanism-specific transferability assessment, selective memory revision, and active diagnosis for robotic manipulation under changing physical conditions (MuJoCo / robosuite, Franka Panda).
+
+## Core Question
+
+When a robot's physical operating conditions change (Stage 1: gripper pad friction wear $\kappa$; Stage 2: object mass $m$), how can it selectively determine which stored manipulation episodes remain physically safe to reuse—without suffering unsafe failures from blind semantic retrieval or wasting valid experience via a global memory reset?
+
+## Phase-Wise Repository Structure
+
+Each completed phase is stored in its own folder with its code, configs, verification logs, figures, and documentation:
+
+| Folder | Tag | Status | Contents |
+|---|---|---|---|
+| [`phase-0/`](./phase-0/) | `phase-0` | Complete | Workspace bootstrap, `test_grasp.py` pad-priority physics check, `phase0_verification.txt` |
+| [`phase-1/`](./phase-1/) | `phase-1` | Complete | `PandaGraspEnv`, `collect_rollouts.py`, `calibrate.py`, `stage1.json`, calibration plot/JSON, `CAMEO-R_Code_Documentation.docx` |
+| `phase-2/` | `phase-2` | Pending | Slip-detecting adaptive grip controller baseline & fragile/limit failure cases |
+| `phase-3/` | `phase-3` | Pending | Core CAMEO-R modules (posterior, store, eligibility, revision, EIG probes, closed loop) |
+| `phase-4/` | `phase-4` | Pending | Fair multi-seed benchmark (≥20 held-out seeds, paired 95% CIs) |
+| `phase-5/` | `phase-5` | Pending | Stage 2 joint $(\kappa, m)$ belief and diagnostic probes |
+
+*(Large binaries and generated artifacts such as `venv/`, `data/`, and `results/videos/*.mp4` are git-ignored.)*
+
+## Stage 1 Calibration Summary
+
+$$r(x, a, \kappa) = \frac{2\kappa\mu F}{mg}, \qquad p(x, a, \kappa) = \sigma\!\left(\frac{r(x, a, \kappa) - \eta}{\tau}\right)$$
+
+| Metric | Held-Out 25% (`n=68`) | 5-Fold CV (`n=272`) |
+|---|---:|---:|
+| $\eta$ (location) | `1.0917 ± 0.0242` | `1.0928 ± 0.0074` |
+| $\tau$ (scale) | `0.0989 ± 0.0149` | `0.0982 ± 0.0157` |
+| Log-loss | `0.2284` (baseline `0.6492`) | `0.2894 ± 0.1738` |
+| Accuracy | `91.18%` | `90.81%` |
+| ECE (5-bin) | `0.0352` | `0.0297` |
+
+## Non-Negotiable Physics & Integrity Rules
+
+1. **Pad Contact Priority:** `gripper0_right_finger1_pad_collision` and `gripper0_right_finger2_pad_collision` must set `geom_priority = 1` and `geom_friction[pad_id, 0] = kappa * object_mu`.
+2. **Grip Force Clamping:** Clamp actuators via `actuator_forcelimited = 1` and `actuator_forcerange = [-actual_force, actual_force]`; measure normal forces with `mujoco.mj_contactForce`.
+3. **Zero Information Leakage:** Ground-truth $\kappa$ (and $m$ in Stage 2) is written solely to calibration/evaluation logs and never exposed to CAMEO-R modules.

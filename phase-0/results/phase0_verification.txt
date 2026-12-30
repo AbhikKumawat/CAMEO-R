@@ -1,0 +1,5 @@
+=== Phase 0 Physics Verification (0.5 kg, mu=0.50, F=10.0 N, fixed yaw, priority=1) ===
+kappa=1.00 | r=2.04 | success=True  | lift_dz=+0.168 m | peak_pad_Fn=20.01 N
+kappa=0.40 | r=0.82 | success=False | lift_dz=-0.010 m | peak_pad_Fn=21.74 N
+Phase 0 Gate: PASS (kappa=1.0 lifts=True, kappa=0.4 slips=True)
+Saved video: D:\CAMEO-R_code\results\videos\01_healthy_vs_worn_lift.mp4
