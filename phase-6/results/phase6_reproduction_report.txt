@@ -1,0 +1,41 @@
+=== CAMEO-R Phase 6: Final Reproducibility & Integrity Audit ===
+[1] Artifact check: 26/26 present (OK)
+[2] Zero-leakage audit (diagnosis/, memory/): PASS (0 forbidden ground-truth references)
+
+[3] Stage 1 Calibration (from results/stage1_calibration.json):
+    eta = 1.0917 ± 0.0242 | tau = 0.0989 ± 0.0149
+    Held-out (n=68): LL=0.2284 (base 0.6492) | Acc=91.2% | ECE=0.0352
+    5-fold CV (n=272): Acc=90.8% | OOF ECE=0.0297 | excluded deadzone=28
+
+[4] Phase 2 Adaptive Baseline (from results/phase2_adaptive_results.csv):
+    healthy_adaptive       n=10 eff_mu=0.500 safe=100.0% slip=  0.0% crush=  0.0% peakF=6.50±0.00N
+    worn_rigid_high_limit  n=10 eff_mu=0.200 safe=100.0% slip=  0.0% crush=  0.0% peakF=13.75±0.79N
+    worn_force_limit       n=10 eff_mu=0.180 safe=  0.0% slip=100.0% crush=  0.0% peakF=18.00±0.00N
+    worn_fragile_crush     n=10 eff_mu=0.180 safe=  0.0% slip=  0.0% crush=100.0% peakF=12.00±0.00N
+    worn_fragile_clamped   n=10 eff_mu=0.180 safe=  0.0% slip=100.0% crush=  0.0% peakF=10.00±0.00N
+    worn_alt_grasp_safe    n=10 eff_mu=0.340 safe=100.0% slip=  0.0% crush=  0.0% peakF=8.50±0.00N
+    worn_offset_pose       n=10 eff_mu=0.260 safe=100.0% slip=  0.0% crush=  0.0% peakF=17.00±1.70N
+    worn_centered_pose     n=10 eff_mu=0.260 safe=100.0% slip=  0.0% crush=  0.0% peakF=11.00±0.00N
+
+[5] Phase 4 Hypothesis Verdicts (25 held-out seeds, from phase4_benchmark_results.json):
+    H1: SUPPORTED     Δ=-23.17% 95% CI [-23.63, -22.72]
+    H2: SUPPORTED     Δ=-43.76% 95% CI [-44.47, -43.06]
+    H3: UNCLEAR       Δ=+0.01% 95% CI [-0.56, +0.59]
+    H4: SUPPORTED     Δ=-0.66% 95% CI [-1.08, -0.25]
+
+[6] Phase 4 Key Methods (sudden_wear, k=0.50, n=25 seeds):
+    Semantic-Only          succ= 80.2% unsafe=23.50% finval= 0.00% reused=200.0/200 viol=0.0
+    Adaptive-Grip          succ= 90.7% unsafe=23.50% finval= 0.00% reused=200.0/200 viol=5.8
+    MemoGuard-Style*       succ= 90.1% unsafe= 2.53% finval=10.20% reused=141.0/200 viol=0.0
+    PhysMem-Style*         succ= 90.4% unsafe= 7.12% finval= 0.76% reused=164.2/200 viol=0.0
+    Dependency-Reset       succ= 82.2% unsafe= 0.00% finval=47.71% reused= 80.0/200 viol=0.0
+    Full CAMEO-R (EIG)     succ= 91.3% unsafe= 0.33% finval= 3.95% reused=147.5/200 viol=0.0
+    Oracle (True κ)        succ= 91.6% unsafe= 0.00% finval= 1.31% reused=151.0/200 viol=0.0
+
+[7] Phase 5 Stage 2 Joint (k, m) (100 eps/strategy, B=5, from phase5_stage2_results.json):
+    Passive Grasp Only   cause_ID= 66.0% MAE(k)=0.143 MAE(m)=0.142kg mem_acc=83.09%
+    Random Safe Probes   cause_ID= 74.0% MAE(k)=0.100 MAE(m)=0.102kg mem_acc=87.47%
+    Active 2D EIG        cause_ID= 96.0% MAE(k)=0.050 MAE(m)=0.012kg mem_acc=90.51%
+
+[8] Final demo reel: PRESENT (06_cameo_r_full_demo_reel.mp4)
+OVERALL REPRODUCIBILITY & INTEGRITY AUDIT: PASS
