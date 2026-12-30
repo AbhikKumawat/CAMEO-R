@@ -1,15 +1,21 @@
-=== Phase 2: Adaptive Grip Controller Baseline Verification ===
-Condition                N  SafeLift  SlipFail  Crushed  PeakF(N)  Ramps
---------------------------------------------------------------------------
-healthy_adaptive        10      100%        0%       0%      6.50   0.00
-worn_force_limit        10        0%      100%       0%     18.00   3.00
-worn_fragile_crush      10        0%      100%     100%     22.00   6.00
-worn_fragile_clamped    10        0%      100%       0%     10.00   2.00
-worn_alt_grasp_safe     10      100%        0%       0%      8.50   0.00
-worn_offset_pose        10      100%        0%       0%     12.80   1.20
-worn_centered_pose      10      100%        0%       0%     11.00   0.00
+=== Phase 2: Reactive Slip Adaptation vs. Memory-Selected Grasp (n_seeds=10, XY std=3mm, force std=10%) ===
+Condition               N EffMu  SafeLift  Slipped CrushTerm  PeakF (mean±std)  Att Ramps
+------------------------------------------------------------------------------------------
+healthy_adaptive       10  0.50      100%       0%        0%    6.50 ± 0.00  N  1.0   0.0
+worn_rigid_high_limit  10  0.20      100%       0%        0%   13.75 ± 0.79  N  3.9   2.9
+worn_force_limit       10  0.18        0%     100%        0%   18.00 ± 0.00  N  4.0   3.0
+worn_fragile_crush     10  0.18        0%       0%      100%   12.00 ± 0.00  N  2.0   2.0
+worn_fragile_clamped   10  0.18        0%     100%        0%   10.00 ± 0.00  N  3.0   2.0
+worn_alt_grasp_safe    10  0.34      100%       0%        0%    8.50 ± 0.00  N  1.0   0.0
+worn_offset_pose       10  0.26      100%       0%        0%   17.00 ± 1.70  N  4.3   3.3
+worn_centered_pose     10  0.26      100%       0%        0%   11.00 ± 0.00  N  1.0   0.0
 
-Phase 2 Gate: PASS — reproducible failures exist under force limit (100% slip) and fragile crushing (100% crush; 100% slip when clamped), while alternative grasp memory succeeds safely (100% safe lift).
-Saved video: D:\CAMEO-R_code\results\videos\02_adaptive_controller_fragile_failure.mp4 (656 frames, min body brightness=136.9)
+Physical mechanism verification (no hardcoded shortcut, no kappa leakage):
+  Slippery face (mu=0.45, k=0.40) -> eff_mu = 0.180, required F = 13.39 N > F_crush (10.0 N)
+  High-friction patch (mu=0.85, k=0.40) -> eff_mu = 0.340, required F = 7.09 N < 8.5 N < F_crush (10.0 N)
+  Note: modeled in MuJoCo lift scene by setting cube_g0/pad friction = k * mu_region (0.340 vs 0.180) with geom_priority=1.
+Phase 2 Gate: PASS — adaptive control succeeds on rigid worn (100%), fails under 18N limit (100% slip), terminates by crush on fragile (100%), slips when clamped (100%), and memory-selected high-friction grasp lifts safely (100% at 8.50±0.00 N).
+Saved CSV   : D:\CAMEO-R_code\results\phase2_adaptive_results.csv
 Saved figure: D:\CAMEO-R_code\results\phase2_adaptive_baseline.png
+Saved video : D:\CAMEO-R_code\results\videos\02_adaptive_controller_fragile_failure.mp4 (1222 frames, min body brightness=136.8)
 Saved JSON  : D:\CAMEO-R_code\results\phase2_adaptive_baseline.json

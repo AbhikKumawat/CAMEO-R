@@ -1,0 +1,9 @@
+condition,n_seeds,eff_mu,safe_lift_pct,safe_ci95,slipped_pct,crush_term_pct,peak_force_mean_n,peak_force_std_n,peak_pad_fn_mean_n,mean_attempts,mean_escalations
+healthy_adaptive,10,0.500,100.0,"[72.2, 100.0]",0.0,0.0,6.50,0.00,17.44,1.00,0.00
+worn_rigid_high_limit,10,0.200,100.0,"[72.2, 100.0]",0.0,0.0,13.75,0.79,29.36,3.90,2.90
+worn_force_limit,10,0.180,0.0,"[0.0, 27.8]",100.0,0.0,18.00,0.00,39.55,4.00,3.00
+worn_fragile_crush,10,0.180,0.0,"[0.0, 27.8]",0.0,100.0,12.00,0.00,23.72,2.00,2.00
+worn_fragile_clamped,10,0.180,0.0,"[0.0, 27.8]",100.0,0.0,10.00,0.00,23.91,3.00,2.00
+worn_alt_grasp_safe,10,0.340,100.0,"[72.2, 100.0]",0.0,0.0,8.50,0.00,21.41,1.00,0.00
+worn_offset_pose,10,0.260,100.0,"[72.2, 100.0]",0.0,0.0,17.00,1.70,36.45,4.30,3.30
+worn_centered_pose,10,0.260,100.0,"[72.2, 100.0]",0.0,0.0,11.00,0.00,25.44,1.00,0.00

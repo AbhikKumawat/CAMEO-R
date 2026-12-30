@@ -14,7 +14,7 @@ Each completed phase is stored in its own folder with its code, configs, verific
 |---|---|---|---|
 | [`phase-0/`](./phase-0/) | `phase-0` | Complete | Workspace bootstrap, `test_grasp.py` pad-priority physics check, `phase0_verification.txt` |
 | [`phase-1/`](./phase-1/) | `phase-1` | Complete | `PandaGraspEnv`, `collect_rollouts.py`, `calibrate.py`, `stage1.json`, calibration plot/JSON, `CAMEO-R_Code_Documentation.docx` |
-| [`phase-2/`](./phase-2/) | `phase-2` | Complete | `adaptive_baseline.py` (7 conditions × 10 seeds), `phase2_adaptive_baseline.png`/`.json`, updated `CAMEO-R_Code_Documentation.docx` |
+| [`phase-2/`](./phase-2/) | `phase-2` | Complete | `adaptive_baseline.py` (8 conditions × 10 noisy seeds), `phase2_adaptive_results.csv`, plot/JSON, updated `CAMEO-R_Code_Documentation.docx` |
 | `phase-3/` | `phase-3` | Pending | Core CAMEO-R modules (posterior, store, eligibility, revision, EIG probes, closed loop) |
 | `phase-4/` | `phase-4` | Pending | Fair multi-seed benchmark (≥20 held-out seeds, paired 95% CIs) |
 | `phase-5/` | `phase-5` | Pending | Stage 2 joint $(\kappa, m)$ belief and diagnostic probes |
