@@ -1,0 +1,75 @@
+{
+  "gate_passed": true,
+  "true_kappa_eval_only": 0.4,
+  "probes_used": 2,
+  "probe_budget": 10,
+  "final_posterior": {
+    "mean": 0.5280999511139869,
+    "std": 0.08281211001240221,
+    "map": 0.515,
+    "p_degraded_0.1": 0.9996193020300562,
+    "ci90_low": 0.4,
+    "ci90_high": 0.6699999999999999,
+    "n_obs": 4.0
+  },
+  "probe_trace": [
+    {
+      "probe_num": 1,
+      "trigger": "unexpected_failure",
+      "probe_id": "probe_F6.5",
+      "commanded_force": 6.5,
+      "eig_bits": 0.6122516886755192,
+      "outcome_y": 0,
+      "post_mean": 0.45236710277429115,
+      "post_std": 0.1014357250588823,
+      "p_degraded": 0.9998208451910453,
+      "ci90": [
+        0.31,
+        0.635
+      ]
+    },
+    {
+      "probe_num": 2,
+      "trigger": "no_eligible_memory",
+      "probe_id": "probe_F8.5",
+      "commanded_force": 8.5,
+      "eig_bits": 0.43962850121803243,
+      "outcome_y": 1,
+      "post_mean": 0.523968205462303,
+      "post_std": 0.08571217859712793,
+      "p_degraded": 0.9996297452164471,
+      "ci90": [
+        0.385,
+        0.6699999999999999
+      ]
+    }
+  ],
+  "eligibility_before": {
+    "mem_fragile_slip": 0.2489719693963409,
+    "mem_fragile_patch": 0.9994600929356993
+  },
+  "eligibility_after": {
+    "mem_fragile_slip": 8.798284556805219e-06,
+    "mem_fragile_patch": 0.9249702361884254
+  },
+  "expected_losses": {
+    "mem_fragile_slip": 0.9117612036771032,
+    "mem_fragile_patch": 0.027431684540890268,
+    "mem_low_force_box": 0.8546684064108702,
+    "mem_high_force_block": 1.2534779635227652e-06,
+    "mem_flat_push": 0.0
+  },
+  "flagged_ids": [
+    "mem_fragile_slip",
+    "mem_low_force_box"
+  ],
+  "unflagged_ids": [
+    "mem_fragile_patch",
+    "mem_high_force_block",
+    "mem_flat_push"
+  ],
+  "recovery_memory_id": "mem_fragile_patch",
+  "recovery_success": true,
+  "video_file": "results\\videos\\03_cameo_r_probe_and_recovery.mp4",
+  "figure_file": "results\\phase3_closed_loop.png"
+}

@@ -1,0 +1,35 @@
+=== Phase 3: Full Closed-Loop CAMEO-R Run (PDF Algorithm 1) ===
+Simulator hidden wear kappa = 0.40 (NOT passed to CAMEO-R modules)
+Calibrated model: eta=1.0917, tau=0.0989
+
+[1] FAISS Semantic Retrieval:
+  mem_fragile_slip       cosine=1.000 F=7.0N mu=0.45
+  mem_fragile_patch      cosine=0.510 F=8.5N mu=0.85
+
+[2] Initial Beta Eligibility (before change observations):
+  mem_fragile_slip       q_0.1=0.249 eligible=False
+  mem_fragile_patch      q_0.1=0.999 eligible=True
+
+[3] Executed mem_fragile_slip: success=0 dz=-0.010m -> E[k]=0.620, P(wear)=0.824
+
+[4] Active Safe EIG Probing:
+  probe  1 (unexpected_failure): probe_F6.5  EIG=0.612b -> y=0 | E[k]=0.452 ± 0.101, P(wear)=1.000
+  probe  2 (no_eligible_memory): probe_F8.5  EIG=0.440b -> y=1 | E[k]=0.524 ± 0.086, P(wear)=1.000
+
+[5] Selective Revision (P(k<0.9)=1.000, confirmed=True, forked=2):
+  mem_fragile_slip       d_i=0.9118 flag=True  version=v2 history=1
+  mem_fragile_patch      d_i=0.0274 flag=False version=v1 history=0
+  mem_low_force_box      d_i=0.8547 flag=True  version=v2 history=1
+  mem_high_force_block   d_i=0.0000 flag=False version=v1 history=0
+  mem_flat_push          d_i=0.0000 flag=False version=v1 history=0
+
+[6] Post-Diagnosis Beta Eligibility:
+  mem_fragile_slip       q_0.1=0.000 eligible=False
+  mem_fragile_patch      q_0.1=0.925 eligible=True
+
+[7] Recovery Executed: mem_fragile_patch -> success=1, dz=+0.170m, pad_Fn=20.90N
+
+Phase 3 Closed-Loop Gate: PASS (true k=0.40, final E[k]=0.528, probes=2/10, recovery=mem_fragile_patch)
+Saved video : D:\CAMEO-R_code\results\videos\03_cameo_r_probe_and_recovery.mp4 (652 frames, min brightness=138.9)
+Saved figure: D:\CAMEO-R_code\results\phase3_closed_loop.png
+Saved JSON  : D:\CAMEO-R_code\results\phase3_closed_loop.json

@@ -1,0 +1,89 @@
+﻿.\venv\Scripts\python.exe : <frozen runpy>:128: RuntimeWarning: 'diagnosis.posterior' found in sys.modules after 
+import of package 'diagnosis', but prior to execution of 'diagnosis.posterior'; this may result in unpredictable 
+behaviour
+At line:10 char:12
++     $out = .\venv\Scripts\python.exe -m $m 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<frozen runpy>:...table behaviour:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Unit Test: diagnosis/posterior.py ===
+Loaded calibrated model: eta=1.0917, tau=0.0989
+Prior check OK: P(k=1.0)=0.800, P(k<1.0)=0.200
+Worn true k=0.45 -> post mean=0.373 ± 0.040, 90% CI=[0.315, 0.445], P(wear)=1.000
+Leave-memory-out posterior D_{-i} check OK.
+Healthy true k=1.00 -> post mean=0.989, P(wear)=0.047
+Friction-independent push invariance check OK.
+PASS: diagnosis/posterior.py unit test passed!
+
+.\venv\Scripts\python.exe : <frozen runpy>:128: RuntimeWarning: 'memory.store' found in sys.modules after import of 
+package 'memory', but prior to execution of 'memory.store'; this may result in unpredictable behaviour
+At line:10 char:12
++     $out = .\venv\Scripts\python.exe -m $m 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<frozen runpy>:...table behaviour:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Unit Test: memory/store.py ===
+  query hit: mem_fragile_patch    cosine=0.731 task='grasp fragile red cup textured rubber handle patch lift'
+  query hit: mem_fragile_slip     cosine=0.730 task='grasp fragile red cup slippery side face lift'
+  query hit: mem_heavy_block      cosine=0.314 task='grasp heavy steel block firm lift'
+Version fork history check OK.
+PASS: memory/store.py unit test passed!
+
+.\venv\Scripts\python.exe : <frozen runpy>:128: RuntimeWarning: 'memory.eligibility' found in sys.modules after import 
+of package 'memory', but prior to execution of 'memory.eligibility'; this may result in unpredictable behaviour
+At line:10 char:12
++     $out = .\venv\Scripts\python.exe -m $m 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<frozen runpy>:...table behaviour:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Unit Test: memory/eligibility.py ===
+Baseline (0,0): q=0.897, eligible=True, p_mean=0.932, n_eff=0.3
+After 3 fails : q=0.000, eligible=False
+After 10 succ : q=0.620, eligible=False
+Out-of-range check OK: in_x_cal=False, eligible=False
+Crush-limit check OK: within_crush=False, eligible=False
+PASS: memory/eligibility.py unit test passed!
+
+.\venv\Scripts\python.exe : <frozen runpy>:128: RuntimeWarning: 'memory.revision' found in sys.modules after import of 
+package 'memory', but prior to execution of 'memory.revision'; this may result in unpredictable behaviour
+At line:10 char:12
++     $out = .\venv\Scripts\python.exe -m $m 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<frozen runpy>:...table behaviour:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Unit Test: memory/revision.py ===
+P(kappa < 0.9) = 1.0000, confirmed=True
+  low_force_grasp    d_i=0.9884 flag=True  version=v2 history=1
+  high_force_grasp   d_i=0.0003 flag=False version=v1 history=0
+  flat_push          d_i=0.0000 flag=False version=v1 history=0
+PASS: memory/revision.py unit test passed!
+
+.\venv\Scripts\python.exe : <frozen runpy>:128: RuntimeWarning: 'diagnosis.probes' found in sys.modules after import 
+of package 'diagnosis', but prior to execution of 'diagnosis.probes'; this may result in unpredictable behaviour
+At line:10 char:12
++     $out = .\venv\Scripts\python.exe -m $m 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<frozen runpy>:...table behaviour:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== Unit Test: diagnosis/probes.py ===
+Prior best probe: probe_F5.5 (F=5.5 N, EIG=0.3923 bits)
+  probe_F4.5       EIG=0.2975
+  probe_F5.5       EIG=0.3923
+  probe_F6.5       EIG=0.3386
+  probe_F7.5       EIG=0.2691
+  probe_F8.5       EIG=0.2066
+  probe_F9.5       EIG=0.1520
+  probe_F10.5      EIG=0.1050
+  probe_F12.0      EIG=0.0506
+  probe_F14.0      EIG=0.0128
+  probe_F16.0      EIG=0.0024
+  probe_F18.0      EIG=0.0004
+After failure@8.5N -> next best probe: probe_F9.5 (F=9.5 N, EIG=0.3069 bits)
+PASS: diagnosis/probes.py unit test passed!
+
+
