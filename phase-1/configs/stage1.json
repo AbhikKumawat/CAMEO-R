@@ -1,0 +1,48 @@
+{
+  "stage": 1,
+  "description": "Stage 1 starting hyperparameters (tune on validation seeds only, then freeze)",
+  "physics": {
+    "gravity": 9.81,
+    "pad_geoms": [
+      "gripper0_right_finger1_pad_collision",
+      "gripper0_right_finger2_pad_collision"
+    ],
+    "control_freq": 20,
+    "horizon": 200,
+    "grasp_offset_std_m": 0.003,
+    "force_noise_std": 0.10,
+    "lift_success_threshold_m": 0.08
+  },
+  "belief": {
+    "kappa_min": 0.3,
+    "kappa_max": 1.0,
+    "grid_points": 141,
+    "wear_prior_h": 0.2
+  },
+  "eligibility": {
+    "delta": 0.1,
+    "p_min": 0.8,
+    "n_max": 50
+  },
+  "revision": {
+    "tau_d": 0.1,
+    "epsilon": 0.1,
+    "tau_c": 0.95
+  },
+  "diagnosis": {
+    "probe_budget": 10,
+    "cost_weight_lambda": 0.0
+  },
+  "rollouts": {
+    "n_rollouts": 300,
+    "base_seed": 1000,
+    "mass_range_kg": [0.2, 1.0],
+    "mu_range": [0.4, 1.0],
+    "kappa_range": [0.3, 1.0],
+    "force_range_n": [3.5, 30.0]
+  },
+  "calibration": {
+    "train_frac": 0.75,
+    "split_seed": 42
+  }
+}

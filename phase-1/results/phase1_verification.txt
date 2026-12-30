@@ -1,0 +1,33 @@
+=== Stage 1 Causal Outcome Model Calibration ===
+Data: 272 valid rollouts (28 excluded < 3.5 N actuator deadzone from 300 raw)
+Split: train=204, held-out=68 (stratified, seed=42)
+Fitted (commanded_force): eta = 1.0917 (SE 0.0242), tau = 0.0989 (SE 0.0149)
+Train log-loss       : 0.2627
+Held-out log-loss    : 0.2284 (constant baseline: 0.6492)
+Held-out accuracy    : 0.9118 (62/68)
+Held-out Brier score : 0.0687
+Held-out ECE (5-bin) : 0.0352 | ECE (10-bin): 0.0682
+5-fold CV eta / tau  : 1.0928 +/- 0.0074 / 0.0982 +/- 0.0157
+5-fold CV log-loss   : 0.2894 +/- 0.1738 | acc = 0.9081 | Brier = 0.0725 | OOF ECE (5-bin) = 0.0297
+Diagnostic (actual_force): eta = 1.0927, tau = 0.0704, log-loss = 0.1538, acc = 0.9559
+
+Held-Out 25% Calibration Bin Table (5 equal-width probability bins):
+Bin             N  Mean Pred   Obs Rate   |Diff|    95% Wilson CI
+----------------------------------------------------------------
+[0.0, 0.2]     19      0.060      0.053    0.007 [0.009, 0.246]
+[0.2, 0.4]      2      0.270      0.000    0.270 [0.000, 0.658]
+[0.4, 0.6]      2      0.499      1.000    0.501 [0.342, 1.000]
+[0.6, 0.8]      5      0.739      0.600    0.139 [0.231, 0.882]
+[0.8, 1.0]     40      0.949      0.950    0.001 [0.835, 0.986]
+
+5-Fold Out-of-Fold Calibration Bin Table (all valid rollouts):
+Bin             N  Mean Pred   Obs Rate   |Diff|    95% Wilson CI
+----------------------------------------------------------------
+[0.0, 0.2]     65      0.071      0.015    0.056 [0.003, 0.082]
+[0.2, 0.4]     23      0.291      0.304    0.014 [0.156, 0.509]
+[0.4, 0.6]     15      0.492      0.667    0.175 [0.417, 0.848]
+[0.6, 0.8]     22      0.733      0.773    0.040 [0.566, 0.899]
+[0.8, 1.0]    147      0.964      0.959    0.004 [0.914, 0.981]
+
+Saved figure: D:\CAMEO-R_code\results\stage1_calibration.png
+Saved JSON  : D:\CAMEO-R_code\results\stage1_calibration.json
