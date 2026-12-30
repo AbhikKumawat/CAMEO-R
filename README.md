@@ -17,7 +17,7 @@ Each completed phase is stored in its own folder with its code, configs, verific
 | [`phase-2/`](./phase-2/) | `phase-2` | Complete | `adaptive_baseline.py` (8 conditions × 10 noisy seeds), `phase2_adaptive_results.csv`, plot/JSON, `videos/02_adaptive_controller_fragile_failure.mp4`, updated Word docs |
 | [`phase-3/`](./phase-3/) | `phase-3` | Complete | Core CAMEO-R (`posterior`, `store`, `eligibility`, `revision`, `probes`, `run_loop`), unit tests, `videos/03_cameo_r_probe_and_recovery.mp4`, diagnostic figure, updated Word docs |
 | [`phase-4/`](./phase-4/) | `phase-4` | Complete | Fair 25-seed × 13-method × 4-scenario benchmark, 240-trial live MuJoCo GT spot-check, H1–H4 verdicts, `videos/04_phase4_benchmark_showcase.mp4`, plots/CSV/JSON, updated Word docs |
-| `phase-5/` | `phase-5` | Pending | Stage 2 joint $(\kappa, m)$ belief and diagnostic probes |
+| [`phase-5/`](./phase-5/) | `phase-5` | Complete | Stage 2 joint 2D $(\kappa, m)$ posterior & EIG (`96.0%` Cause-ID vs `66.0%` passive, `MAE(m)=12g`), `videos/05_stage2_joint_diagnosis.mp4`, plots/CSV/JSON, final living Word docs |
 
 *(Large local-only directories such as `venv/` and `data/` remain git-ignored; rendered simulation videos are committed phase-wise under `phase-*/videos/*.mp4`.)*
 

@@ -1,0 +1,15 @@
+=== Phase 5 (Stage 2): Joint (kappa, m) Cause Identification (25 seeds x 4 regimes = 100 eps, B=5) ===
+Strategy              CauseID%   MAE(k)   MAE(m)  MemAcc%  Unsafe%  FInval%
+---------------------------------------------------------------------------
+Passive Grasp Only       66.0%    0.143    0.142   83.09%    1.72%   23.65%
+Random Safe Probes       74.0%    0.100    0.102   87.47%    2.58%   17.18%
+Active 2D EIG            96.0%    0.050    0.012   90.51%    2.11%   14.46%
+
+Paired 95% Student-t CI on Cause-ID Accuracy (n=100 episodes):
+  Active 2D EIG - Passive Grasp Only : +30.0%  95% CI [+19.6, +40.4]
+  Active 2D EIG - Random Safe Probes : +22.0%  95% CI [+12.4, +31.6]
+
+Phase 5 Gate: PASS — Active 2D EIG identifies which parameter changed significantly more often than passive observation.
+Elapsed: 11.2s
+Saved CSV  : D:\CAMEO-R_code\results\phase5_stage2_summary.csv
+Saved plots: D:\CAMEO-R_code\results\phase5_stage2_results.png, D:\CAMEO-R_code\results\phase5_2d_disambiguation.png

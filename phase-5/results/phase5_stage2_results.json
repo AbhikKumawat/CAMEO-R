@@ -1,0 +1,206 @@
+{
+  "gate_passed": true,
+  "n_seeds_per_regime": 25,
+  "probe_budget": 5,
+  "summary": {
+    "Passive Grasp Only": {
+      "healthy": {
+        "n": 25,
+        "cause_acc_pct": 100.0,
+        "cause_ci_low": 86.68082184810054,
+        "cause_ci_high": 100.0,
+        "mae_kappa": 0.022085566368001314,
+        "mae_mass": 0.008053974485145624,
+        "mem_acc_pct": 97.35,
+        "unsafe_pct": 0.0,
+        "finval_pct": 2.65,
+        "reused": 77.88
+      },
+      "wear_only": {
+        "n": 25,
+        "cause_acc_pct": 28.000000000000004,
+        "cause_ci_low": 14.28387376675538,
+        "cause_ci_high": 47.57656462008038,
+        "mae_kappa": 0.2914417948092026,
+        "mae_mass": 0.22903842562335086,
+        "mem_acc_pct": 86.9,
+        "unsafe_pct": 5.512870105247148,
+        "finval_pct": 13.959183673469388,
+        "reused": 45.8
+      },
+      "mass_only": {
+        "n": 25,
+        "cause_acc_pct": 60.0,
+        "cause_ci_low": 40.739493821193484,
+        "cause_ci_high": 76.59667054842663,
+        "mae_kappa": 0.20981692053669576,
+        "mae_mass": 0.24203677339263938,
+        "mem_acc_pct": 68.8,
+        "unsafe_pct": 0.3824561403508772,
+        "finval_pct": 35.25714285714286,
+        "reused": 45.6
+      },
+      "simultaneous": {
+        "n": 25,
+        "cause_acc_pct": 76.0,
+        "cause_ci_low": 56.57035830940078,
+        "cause_ci_high": 88.50366905161151,
+        "mae_kappa": 0.048649303559768625,
+        "mae_mass": 0.08762909208645184,
+        "mem_acc_pct": 79.3,
+        "unsafe_pct": 0.9796331435800125,
+        "finval_pct": 42.73684210526315,
+        "reused": 22.08
+      },
+      "ALL": {
+        "n": 100,
+        "cause_acc_pct": 66.0,
+        "cause_ci_low": 56.27774912250341,
+        "cause_ci_high": 74.53846357002874,
+        "mae_kappa": 0.14299839631841707,
+        "mae_mass": 0.14168956639689692,
+        "mem_acc_pct": 83.0875,
+        "unsafe_pct": 1.7187398472945097,
+        "finval_pct": 23.65079215896885,
+        "reused": 47.84
+      }
+    },
+    "Random Safe Probes": {
+      "healthy": {
+        "n": 25,
+        "cause_acc_pct": 100.0,
+        "cause_ci_low": 86.68082184810054,
+        "cause_ci_high": 100.0,
+        "mae_kappa": 0.024335776903132978,
+        "mae_mass": 0.030368734681444753,
+        "mem_acc_pct": 93.6,
+        "unsafe_pct": 0.0,
+        "finval_pct": 6.4,
+        "reused": 74.88
+      },
+      "wear_only": {
+        "n": 25,
+        "cause_acc_pct": 72.0,
+        "cause_ci_low": 52.42343537991962,
+        "cause_ci_high": 85.71612623324462,
+        "mae_kappa": 0.16891456880591071,
+        "mae_mass": 0.07511850019974844,
+        "mem_acc_pct": 84.05,
+        "unsafe_pct": 5.554691738118386,
+        "finval_pct": 18.775510204081634,
+        "reused": 43.36
+      },
+      "mass_only": {
+        "n": 25,
+        "cause_acc_pct": 72.0,
+        "cause_ci_low": 52.42343537991962,
+        "cause_ci_high": 85.71612623324462,
+        "mae_kappa": 0.07318608972596242,
+        "mae_mass": 0.1569024604863,
+        "mem_acc_pct": 90.1,
+        "unsafe_pct": 0.8998855384973461,
+        "finval_pct": 10.4,
+        "reused": 63.36
+      },
+      "simultaneous": {
+        "n": 25,
+        "cause_acc_pct": 52.0,
+        "cause_ci_low": 33.498550029787424,
+        "cause_ci_high": 69.96868284413661,
+        "mae_kappa": 0.1318201911543033,
+        "mae_mass": 0.14681170938311022,
+        "mem_acc_pct": 82.15,
+        "unsafe_pct": 3.869130494130494,
+        "finval_pct": 33.1578947368421,
+        "reused": 27.08
+      },
+      "ALL": {
+        "n": 100,
+        "cause_acc_pct": 74.0,
+        "cause_ci_low": 64.62903081705704,
+        "cause_ci_high": 81.59528822174113,
+        "mae_kappa": 0.09956415664732736,
+        "mae_mass": 0.10230035118765084,
+        "mem_acc_pct": 87.475,
+        "unsafe_pct": 2.5809269426865558,
+        "finval_pct": 17.183351235230933,
+        "reused": 52.17
+      }
+    },
+    "Active 2D EIG": {
+      "healthy": {
+        "n": 25,
+        "cause_acc_pct": 96.0,
+        "cause_ci_low": 80.45598147637094,
+        "cause_ci_high": 99.29037462388158,
+        "mae_kappa": 0.019964980062855783,
+        "mae_mass": 0.0010308632467960477,
+        "mem_acc_pct": 98.6,
+        "unsafe_pct": 0.0,
+        "finval_pct": 1.4,
+        "reused": 78.88
+      },
+      "wear_only": {
+        "n": 25,
+        "cause_acc_pct": 100.0,
+        "cause_ci_low": 86.68082184810054,
+        "cause_ci_high": 100.0,
+        "mae_kappa": 0.05356637703416732,
+        "mae_mass": 0.002251227560787541,
+        "mem_acc_pct": 86.75,
+        "unsafe_pct": 1.5737704918032787,
+        "finval_pct": 19.673469387755105,
+        "reused": 40.32
+      },
+      "mass_only": {
+        "n": 25,
+        "cause_acc_pct": 100.0,
+        "cause_ci_low": 86.68082184810054,
+        "cause_ci_high": 100.0,
+        "mae_kappa": 0.023638786715401507,
+        "mae_mass": 0.014652926838333072,
+        "mem_acc_pct": 99.5,
+        "unsafe_pct": 0.0,
+        "finval_pct": 0.5714285714285715,
+        "reused": 69.6
+      },
+      "simultaneous": {
+        "n": 25,
+        "cause_acc_pct": 88.0,
+        "cause_ci_low": 70.04425014043647,
+        "cause_ci_high": 95.83317446411994,
+        "mae_kappa": 0.10459037755486503,
+        "mae_mass": 0.02902929236735932,
+        "mem_acc_pct": 77.2,
+        "unsafe_pct": 6.848789748457523,
+        "finval_pct": 36.21052631578946,
+        "reused": 28.72
+      },
+      "ALL": {
+        "n": 100,
+        "cause_acc_pct": 96.0,
+        "cause_ci_low": 90.16294469412391,
+        "cause_ci_high": 98.43366679690597,
+        "mae_kappa": 0.05044013034182242,
+        "mae_mass": 0.011741077503318995,
+        "mem_acc_pct": 90.5125,
+        "unsafe_pct": 2.1056400600652,
+        "finval_pct": 14.46385606874329,
+        "reused": 54.38
+      }
+    }
+  },
+  "paired_ci_eig_minus_passive": {
+    "mean": 30.0,
+    "ci95_low": 19.63776492480828,
+    "ci95_high": 40.36223507519172
+  },
+  "paired_ci_eig_minus_random": {
+    "mean": 22.0,
+    "ci95_low": 12.402881974159126,
+    "ci95_high": 31.597118025840874
+  },
+  "results_figure": "results\\phase5_stage2_results.png",
+  "disambiguation_figure": "results\\phase5_2d_disambiguation.png",
+  "csv_file": "results\\phase5_stage2_summary.csv"
+}

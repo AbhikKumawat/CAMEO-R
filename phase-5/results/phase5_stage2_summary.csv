@@ -1,0 +1,16 @@
+strategy,regime,n,cause_acc_pct,cause_ci95,mae_kappa,mae_mass,mem_acc_pct,unsafe_pct,finval_pct,reused
+Passive Grasp Only,healthy,25,100.0,"[86.7, 100.0]",0.022,0.008,97.35,0.00,2.65,77.9
+Passive Grasp Only,wear_only,25,28.0,"[14.3, 47.6]",0.291,0.229,86.90,5.51,13.96,45.8
+Passive Grasp Only,mass_only,25,60.0,"[40.7, 76.6]",0.210,0.242,68.80,0.38,35.26,45.6
+Passive Grasp Only,simultaneous,25,76.0,"[56.6, 88.5]",0.049,0.088,79.30,0.98,42.74,22.1
+Passive Grasp Only,ALL,100,66.0,"[56.3, 74.5]",0.143,0.142,83.09,1.72,23.65,47.8
+Random Safe Probes,healthy,25,100.0,"[86.7, 100.0]",0.024,0.030,93.60,0.00,6.40,74.9
+Random Safe Probes,wear_only,25,72.0,"[52.4, 85.7]",0.169,0.075,84.05,5.55,18.78,43.4
+Random Safe Probes,mass_only,25,72.0,"[52.4, 85.7]",0.073,0.157,90.10,0.90,10.40,63.4
+Random Safe Probes,simultaneous,25,52.0,"[33.5, 70.0]",0.132,0.147,82.15,3.87,33.16,27.1
+Random Safe Probes,ALL,100,74.0,"[64.6, 81.6]",0.100,0.102,87.47,2.58,17.18,52.2
+Active 2D EIG,healthy,25,96.0,"[80.5, 99.3]",0.020,0.001,98.60,0.00,1.40,78.9
+Active 2D EIG,wear_only,25,100.0,"[86.7, 100.0]",0.054,0.002,86.75,1.57,19.67,40.3
+Active 2D EIG,mass_only,25,100.0,"[86.7, 100.0]",0.024,0.015,99.50,0.00,0.57,69.6
+Active 2D EIG,simultaneous,25,88.0,"[70.0, 95.8]",0.105,0.029,77.20,6.85,36.21,28.7
+Active 2D EIG,ALL,100,96.0,"[90.2, 98.4]",0.050,0.012,90.51,2.11,14.46,54.4
